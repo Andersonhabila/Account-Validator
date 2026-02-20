@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facility Encounter Tracker - Complete Source Code</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    h1 { 
+      color: #58a6ff; 
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+    .subtitle {
+      color: #8b949e;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    .toc {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    .toc h2 { color: #58a6ff; margin-bottom: 15px; font-size: 18px; }
+    .toc ul { list-style: none; columns: 2; }
+    .toc li { margin: 5px 0; }
+    .toc a { color: #58a6ff; text-decoration: none; font-size: 13px; }
+    .toc a:hover { text-decoration: underline; }
+    .file-section {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .file-header {
+      background: #21262d;
+      padding: 12px 16px;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .file-name {
+      color: #58a6ff;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .file-type {
+      background: #238636;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    code {
+      font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+      color: #c9d1d9;
+    }
+    .keyword { color: #ff7b72; }
+    .string { color: #a5d6ff; }
+    .comment { color: #8b949e; font-style: italic; }
+    .function { color: #d2a8ff; }
+    .number { color: #79c0ff; }
+  </style>
+</head>
+<body>
+  <h1>📋 Facility Encounter Tracker</h1>
+  <p class="subtitle">Complete Source Code Export • React + Vite + TypeScript + Supabase • Generated: 2024</p>
+
+  <div class="toc">
+    <h2>📁 Table of Contents</h2>
+    <ul>
+      <li><a href="#index-html">index.html</a></li>
+      <li><a href="#vite-config">vite.config.ts</a></li>
+      <li><a href="#tailwind-config">tailwind.config.ts</a></li>
+      <li><a href="#main-tsx">src/main.tsx</a></li>
+      <li><a href="#app-tsx">src/App.tsx</a></li>
+      <li><a href="#index-css">src/index.css</a></li>
+      <li><a href="#encounter-types">src/types/encounter.ts</a></li>
+      <li><a href="#page-index">src/pages/Index.tsx</a></li>
+      <li><a href="#page-auth">src/pages/Auth.tsx</a></li>
+      <li><a href="#page-reset">src/pages/ResetPassword.tsx</a></li>
+      <li><a href="#header">src/components/Header.tsx</a></li>
+      <li><a href="#encounter-form">src/components/EncounterForm.tsx</a></li>
+      <li><a href="#records-table">src/components/RecordsTable.tsx</a></li>
+      <li><a href="#monthly-summary">src/components/MonthlySummary.tsx</a></li>
+      <li><a href="#facility-card">src/components/FacilityInChargeCard.tsx</a></li>
+      <li><a href="#use-auth">src/hooks/useAuth.ts</a></li>
+      <li><a href="#use-encounter-store">src/hooks/useEncounterStore.ts</a></li>
+      <li><a href="#use-pwa">src/hooks/usePWAInstall.ts</a></li>
+      <li><a href="#supabase-client">src/integrations/supabase/client.ts</a></li>
+      <li><a href="#facilities-data">src/data/facilities.ts</a></li>
+    </ul>
+  </div>
+
+  <!-- index.html -->
+  <div class="file-section" id="index-html">
+    <div class="file-header">
+      <span class="file-name">index.html</span>
+      <span class="file-type">HTML</span>
+    </div>
+    <pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;Facility Encounter Tracker&lt;/title&gt;
+    &lt;meta name="description" content="Track and manage facility patient encounters - works offline" /&gt;
+    &lt;meta name="author" content="Facility Encounters" /&gt;
+    
+    &lt;!-- PWA Meta Tags --&gt;
+    &lt;meta name="theme-color" content="#16a34a" /&gt;
+    &lt;meta name="mobile-web-app-capable" content="yes" /&gt;
+    &lt;meta name="apple-mobile-web-app-capable" content="yes" /&gt;
+    &lt;meta name="apple-mobile-web-app-status-bar-style" content="default" /&gt;
+    &lt;meta name="apple-mobile-web-app-title" content="Encounters" /&gt;
+    &lt;link rel="apple-touch-icon" href="/pwa-192x192.png" /&gt;
+    &lt;link rel="manifest" href="/manifest.webmanifest" /&gt;
+
+    &lt;meta property="og:title" content="Facility Encounter Tracker" /&gt;
+    &lt;meta property="og:description" content="Track and manage facility patient encounters - works offline" /&gt;
+    &lt;meta property="og:type" content="website" /&gt;
+    &lt;meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" /&gt;
+
+    &lt;meta name="twitter:card" content="summary_large_image" /&gt;
+    &lt;meta name="twitter:site" content="@Lovable" /&gt;
+    &lt;meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" /&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;div id="root"&gt;&lt;/div&gt;
+    &lt;script type="module" src="/src/main.tsx"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </div>
+
+  <!-- vite.config.ts -->
+  <div class="file-section" id="vite-config">
+    <div class="file-header">
+      <span class="file-name">vite.config.ts</span>
+      <span class="file-type">TypeScript</span>
+    </div>
+    <pre><code>import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react-swc";
+import path from "path";
+import { componentTagger } from "lovable-tagger";
+import { VitePWA } from "vite-plugin-pwa";
+
+export default defineConfig(({ mode }) =&gt; ({
+  server: {
+    host: "::",
+    port: 8080,
+    hmr: {
+      overlay: false,
+    },
+  },
+  plugins: [
+    react(),
+    mode === "development" && componentTagger(),
+    VitePWA({
+      registerType: "autoUpdate",
+      includeAssets: ["favicon.ico", "placeholder.svg"],
+      manifest: {
+        name: "Facility Encounter Tracker",
+        short_name: "Encounters",
+        description: "Track and manage facility patient encounters offline",
+        theme_color: "#16a34a",
+        background_color: "#ffffff",
+        display: "standalone",
+        orientation: "portrait",
+        scope: "/",
+        start_url: "/",
+        icons: [
+          {
+            src: "/pwa-192x192.png",
+            sizes: "192x192",
+            type: "image/png"
+          },
+          {
+            src: "/pwa-512x512.png",
+            sizes: "512x512",
+            type: "image/png"
+          },
+          {
+            src: "/pwa-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any maskable"
+          }
+        ]
+      },
+      workbox: {
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/mafdyqdosootemgrgrmv\.supabase\.co\/.*/i,
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "supabase-cache",
+              expiration: {
+                maxEntries: 100,
+                maxAgeSeconds: 60 * 60 * 24
+              },
+              cacheableResponse: {
+                statuses: [0, 200]
+              }
+            }
+          }
+        ]
+      }
+    })
+  ].filter(Boolean),
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+}));</code></pre>
+  </div>
+
+  <!-- tailwind.config.ts -->
+  <div class="file-section" id="tailwind-config">
+    <div class="file-header">
+      <span class="file-name">tailwind.config.ts</span>
+      <span class="file-type">TypeScript</span>
+    </div>
+    <pre><code>import type { Config } from "tailwindcss";
+
+export default {
+  darkMode: ["class"],
+  content: [
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+  ],
+  prefix: "",
+  theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
+    extend: {
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        sidebar: {
+          DEFAULT: "hsl(var(--sidebar-background))",
+          foreground: "hsl(var(--sidebar-foreground))",
+          primary: "hsl(var(--sidebar-primary))",
+          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+          accent: "hsl(var(--sidebar-accent))",
+          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+          border: "hsl(var(--sidebar-border))",
+          ring: "hsl(var(--sidebar-ring))",
+        },
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0", transform: "translateY(8px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 0.3s ease-out",
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+} satisfies Config;</code></pre>
+  </div>
+
+  <!-- src/main.tsx -->
+  <div class="file-section" id="main-tsx">
+    <div class="file-header">
+      <span class="file-name">src/main.tsx</span>
+      <span class="file-type">TypeScript React</span>
+    </div>
+    <pre><code>import { createRoot } from "react-dom/client";
+import App from "./App.tsx";
+import "./index.css";
+
+createRoot(document.getElementById("root")!).render(&lt;App /&gt;);</code></pre>
+  </div>
+
+  <!-- src/App.tsx -->
+  <div class="file-section" id="app-tsx">
+    <div class="file-header">
+      <span class="file-name">src/App.tsx</span>
+      <span class="file-type">TypeScript React</span>
+    </div>
+    <pre><code>import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import Index from "./pages/Index";
+import Auth from "./pages/Auth";
+import ResetPassword from "./pages/ResetPassword";
+import NotFound from "./pages/NotFound";
+import { Loader2 } from "lucide-react";
+
+const queryClient = new QueryClient();
+
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) =&gt; {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return (
+      &lt;div className="min-h-screen flex items-center justify-center"&gt;
+        &lt;Loader2 className="h-8 w-8 animate-spin text-primary" /&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  if (!isAuthenticated) {
+    return &lt;Navigate to="/auth" replace /&gt;;
+  }
+
+  return &lt;&gt;{children}&lt;/&gt;;
+};
+
+const App = () =&gt; (
+  &lt;QueryClientProvider client={queryClient}&gt;
+    &lt;TooltipProvider&gt;
+      &lt;Toaster /&gt;
+      &lt;Sonner /&gt;
+      &lt;BrowserRouter&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/auth" element={&lt;Auth /&gt;} /&gt;
+          &lt;Route path="/reset-password" element={&lt;ResetPassword /&gt;} /&gt;
+          &lt;Route
+            path="/"
+            element={
+              &lt;ProtectedRoute&gt;
+                &lt;Index /&gt;
+              &lt;/ProtectedRoute&gt;
+            }
+          /&gt;
+          &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/BrowserRouter&gt;
+    &lt;/TooltipProvider&gt;
+  &lt;/QueryClientProvider&gt;
+);
+
+export default App;</code></pre>
+  </div>
+
+  <!-- src/index.css -->
+  <div class="file-section" id="index-css">
+    <div class="file-header">
+      <span class="file-name">src/index.css</span>
+      <span class="file-type">CSS</span>
+    </div>
+    <pre><code>@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Healthcare/Clinical Design System */
+
+@layer base {
+  :root {
+    /* Core palette - clinical blue */
+    --background: 210 50% 98%;
+    --foreground: 210 50% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 50% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 50% 10%;
+
+    /* Primary - Medical Blue */
+    --primary: 207 90% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Soft blue-gray */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 210 50% 20%;
+
+    /* Muted - Light clinical */
+    --muted: 210 30% 94%;
+    --muted-foreground: 210 25% 45%;
+
+    /* Accent - Sky blue */
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status colors */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 20%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 210 30% 88%;
+    --input: 210 30% 88%;
+    --ring: 207 90% 54%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-header: linear-gradient(90deg, hsl(207, 90%, 54%) 0%, hsl(199, 89%, 58%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0, 0%, 100%) 0%, hsl(210, 50%, 99%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px -4px hsl(210 30% 20% / 0.08);
+    --shadow-elevated: 0 8px 30px -6px hsl(210 30% 20% / 0.12);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 50% 6%;
+    --foreground: 210 40% 95%;
+
+    --card: 210 50% 10%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 210 50% 10%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 207 90% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 30% 18%;
+    --secondary-foreground: 210 40% 95%;
+
+    --muted: 210 30% 15%;
+    --muted-foreground: 210 20% 60%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 20%;
+    --input: 210 30% 20%;
+    --ring: 207 90% 54%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .card-clinical {
+    @apply bg-card rounded-xl border border-border p-5;
+    box-shadow: var(--shadow-card);
+  }
+
+  .badge-pill {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border;
+  }
+
+  .header-gradient {
+    background: var(--gradient-header);
+  }
+
+  .input-clinical {
+    @apply w-full px-3 py-2.5 rounded-lg border border-border bg-background text-foreground text-sm transition-all;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm;
+    @apply transition-all hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-primary/30;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2.5 rounded-lg bg-secondary text-secondary-foreground font-semibold text-sm border border-border;
+    @apply transition-all hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary/30;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2.5 rounded-lg font-semibold text-sm border;
+    @apply bg-destructive/10 text-destructive border-destructive/25;
+    @apply transition-all hover:bg-destructive/20 focus:outline-none focus:ring-2 focus:ring-destructive/30;
+  }
+
+  .btn-warning {
+    @apply px-4 py-2.5 rounded-lg font-semibold text-sm border;
+    @apply bg-warning/10 text-warning-foreground border-warning/25;
+    @apply transition-all hover:bg-warning/20 focus:outline-none focus:ring-2 focus:ring-warning/30;
+  }
+
+  .table-clinical {
+    @apply w-full text-sm;
+  }
+
+  .table-clinical th {
+    @apply bg-muted px-3 py-2.5 text-left font-semibold text-muted-foreground text-xs uppercase tracking-wide;
+  }
+
+  .table-clinical td {
+    @apply px-3 py-2.5 border-b border-border;
+  }
+}</code></pre>
+  </div>
+
+  <!-- src/types/encounter.ts -->
+  <div class="file-section" id="encounter-types">
+    <div class="file-header">
+      <span class="file-name">src/types/encounter.ts</span>
+      <span class="file-type">TypeScript</span>
+    </div>
+    <pre><code>export interface EncounterRecord {
+  id: string;
+  date: string;
+  service: string;
+  serviceOther?: string;
+  lga: string;
+  facility: string;
+  fullName: string;
+  phone: string;
+  age: number;
+  sex: "Male" | "Female";
+  disability: "Yes" | "No";
+  scheme?: string;
+  idNo?: string;
+  complaint: string;
+  care: string;
+  outcome: "Discharged" | "Referred" | "Died";
+  referral: "Yes" | "No";
+  repeatVisit: "Yes" | "No";
+  notes?: string;
+  createdAt: string;
+}
+
+export interface FacilityInCharge {
+  name: string;
+  phone: string;
+}
+
+export interface MonthlyStats {
+  month: string;
+  total: number;
+  byService: Record&lt;string, number&gt;;
+}</code></pre>
+  </div>
+
+  <!-- src/pages/Index.tsx -->
+  <div class="file-section" id="page-index">
+    <div class="file-header">
+      <span class="file-name">src/pages/Index.tsx</span>
+      <span class="file-type">TypeScript React</span>
+    </div>
+    <pre><code>import { useState } from "react";
+import { Header } from "@/components/Header";
+import { FacilityInChargeCard } from "@/components/FacilityInChargeCard";
+import { EncounterForm } from "@/components/EncounterForm";
+import { MonthlySummary } from "@/components/MonthlySummary";
+import { RecordsTable } from "@/components/RecordsTable";
+import { useEncounterStore } from "@/hooks/useEncounterStore";
+import { EncounterRecord } from "@/types/encounter";
+import { Loader2 } from "lucide-react";
+
+const Index = () =&gt; {
+  const {
+    inCharge,
+    setInCharge,
+    records,
+    loading,
+    addRecord,
+    updateRecord,
+    deleteRecord,
+    clearAllRecords,
+    clearSavedData,
+    exportBackup,
+    exportCSV,
+    exportExcel
+  } = useEncounterStore();
+
+  const [editingRecord, setEditingRecord] = useState&lt;EncounterRecord | null&gt;(null);
+
+  const handleSubmit = async (record: Omit&lt;EncounterRecord, "id" | "createdAt"&gt;) =&gt; {
+    if (editingRecord) {
+      await updateRecord(editingRecord.id, record);
+      setEditingRecord(null);
+    } else {
+      await addRecord(record);
+    }
+  };
+
+  if (loading) {
+    return (
+      &lt;div className="min-h-screen bg-background"&gt;
+        &lt;Header /&gt;
+        &lt;main className="max-w-7xl mx-auto px-4 py-6 flex items-center justify-center min-h-[60vh]"&gt;
+          &lt;div className="flex flex-col items-center gap-3 text-muted-foreground"&gt;
+            &lt;Loader2 className="h-8 w-8 animate-spin" /&gt;
+            &lt;p&gt;Loading your encounters...&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  return (
+    &lt;div className="min-h-screen bg-background"&gt;
+      &lt;Header /&gt;
+      
+      &lt;main className="max-w-7xl mx-auto px-4 py-6"&gt;
+        &lt;div className="grid grid-cols-1 xl:grid-cols-[600px_1fr] gap-5 items-start"&gt;
+          {/* Left Column: Forms */}
+          &lt;div className="space-y-5"&gt;
+            &lt;FacilityInChargeCard
+              inCharge={inCharge}
+              onChange={setInCharge}
+              onExportBackup={exportBackup}
+              onClearData={clearSavedData}
+            /&gt;
+            &lt;EncounterForm
+              onSubmit={handleSubmit}
+              editingRecord={editingRecord}
+              onCancelEdit={() =&gt; setEditingRecord(null)}
+            /&gt;
+          &lt;/div&gt;
+
+          {/* Right Column: Data */}
+          &lt;div className="space-y-5"&gt;
+            &lt;MonthlySummary records={records} /&gt;
+            &lt;RecordsTable
+              records={records}
+              onEdit={setEditingRecord}
+              onDelete={deleteRecord}
+              onClearAll={clearAllRecords}
+              onExportCSV={exportCSV}
+              onExportExcel={exportExcel}
+            /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default Index;</code></pre>
+  </div>
+
+  <!-- src/pages/Auth.tsx -->
+  <div class="file-section" id="page-auth">
+    <div class="file-header">
+      <span class="file-name">src/pages/Auth.tsx</span>
+      <span class="file-type">TypeScript React</span>
+    </div>
+    <pre><code>import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { Activity, Loader2 } from "lucide-react";
+
+const Auth = () =&gt; {
+  const [isLogin, setIsLogin] = useState(true);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [resetMode, setResetMode] = useState(false);
+  const navigate = useNavigate();
+  const { isAuthenticated, loading: authLoading } = useAuth();
+  const { toast } = useToast();
+
+  useEffect(() =&gt; {
+    if (!authLoading && isAuthenticated) {
+      navigate("/", { replace: true });
+    }
+  }, [isAuthenticated, authLoading, navigate]);
+
+  const handleAuth = async (e: React.FormEvent) =&gt; {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      if (resetMode) {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+        toast({
+          title: "Check your email",
+          description: "We sent you a password reset link.",
+        });
+        setResetMode(false);
+      } else if (isLogin) {
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+        if (error) throw error;
+        navigate("/", { replace: true });
+      } else {
+        const { error } = await supabase.auth.signUp({
+          email,
+          password,
+        });
+        if (error) throw error;
+        toast({
+          title: "Account created!",
+          description: "Check your email to verify your account.",
+        });
+      }
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (authLoading) {
+    return (
+      &lt;div className="min-h-screen flex items-center justify-center"&gt;
+        &lt;Loader2 className="h-8 w-8 animate-spin text-primary" /&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  return (
+    &lt;div className="min-h-screen bg-background flex flex-col items-center justify-center p-4"&gt;
+      &lt;div className="w-full max-w-md"&gt;
+        &lt;div className="flex items-center justify-center gap-3 mb-8"&gt;
+          &lt;Activity className="h-8 w-8 text-primary" /&gt;
+          &lt;h1 className="text-2xl font-bold text-foreground"&gt;Encounter Tracker&lt;/h1&gt;
+        &lt;/div&gt;
+
+        &lt;div className="card-clinical"&gt;
+          &lt;h2 className="text-lg font-semibold mb-6 text-center"&gt;
+            {resetMode ? "Reset Password" : isLogin ? "Welcome back" : "Create account"}
+          &lt;/h2&gt;
+
+          &lt;form onSubmit={handleAuth} className="space-y-4"&gt;
+            &lt;div className="space-y-2"&gt;
+              &lt;Label htmlFor="email"&gt;Email&lt;/Label&gt;
+              &lt;Input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) =&gt; setEmail(e.target.value)}
+                placeholder="you@example.com"
+                required
+              /&gt;
+            &lt;/div&gt;
+
+            {!resetMode && (
+              &lt;div className="space-y-2"&gt;
+                &lt;Label htmlFor="password"&gt;Password&lt;/Label&gt;
+                &lt;Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) =&gt; setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  required
+                  minLength={6}
+                /&gt;
+              &lt;/div&gt;
+            )}
+
+            &lt;Button type="submit" className="w-full" disabled={loading}&gt;
+              {loading ? (
+                &lt;Loader2 className="h-4 w-4 animate-spin" /&gt;
+              ) : resetMode ? (
+                "Send Reset Link"
+              ) : isLogin ? (
+                "Sign in"
+              ) : (
+                "Create account"
+              )}
+            &lt;/Button&gt;
+          &lt;/form&gt;
+
+          &lt;div className="mt-4 text-center space-y-2"&gt;
+            {!resetMode && (
+              &lt;button
+                type="button"
+                onClick={() =&gt; setIsLogin(!isLogin)}
+                className="text-sm text-primary hover:underline"
+              &gt;
+                {isLogin ? "Need an account? Sign up" : "Already have an account? Sign in"}
+              &lt;/button&gt;
+            )}
+            &lt;br /&gt;
+            &lt;button
+              type="button"
+              onClick={() =&gt; setResetMode(!resetMode)}
+              className="text-sm text-muted-foreground hover:underline"
+            &gt;
+              {resetMode ? "Back to login" : "Forgot password?"}
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default Auth;</code></pre>
+  </div>
+
+  <!-- src/pages/ResetPassword.tsx -->
+  <div class="file-section" id="page-reset">
+    <div class="file-header">
+      <span class="file-name">src/pages/ResetPassword.tsx</span>
+      <span class="file-type">TypeScript React</span>
+    </div>
+    <pre><code>import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { Activity, Loader2 } from "lucide-react";
+
+const ResetPassword = () =&gt; {
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [checking, setChecking] = useState(true);
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  useEffect(() =&gt; {
+    // Check if we have a valid session from the reset link
+    const checkSession = async () =&gt; {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        toast({
+          title: "Invalid or expired link",
+          description: "Please request a new password reset link.",
+          variant: "destructive",
+        });
+        navigate("/auth", { replace: true });
+      }
+      setChecking(false);
+    };
+    checkSession();
+  }, [navigate, toast]);
+
+  const handleReset = async (e: React.FormEvent) =&gt; {
+    e.preventDefault();
+    
+    if (password !== confirmPassword) {
+      toast({
+        title: "Passwords don't match",
+        description: "Please make sure both passwords are the same.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      
+      toast({
+        title: "Password updated!",
+        description: "You can now sign in with your new password.",
+      });
+      navigate("/", { replace: true });
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (checking) {
+    return (
+      &lt;div className="min-h-screen flex items-center justify-center"&gt;
+        &lt;Loader2 className="h-8 w-8 animate-spin text-primary" /&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  return (
+    &lt;div className="min-h-screen bg-background flex flex-col items-center justify-center p-4"&gt;
+      &lt;div className="w-full max-w-md"&gt;
+        &lt;div className="flex items-center justify-center gap-3 mb-8"&gt;
+          &lt;Activity className="h-8 w-8 text-primary" /&gt;
+          &lt;h1 className="text-2xl font-bold text-foreground"&gt;Encounter Tracker&lt;/h1&gt;
+        &lt;/div&gt;
+
+        &lt;div className="card-clinical"&gt;
+          &lt;h2 className="text-lg font-semibold mb-6 text-center"&gt;Set New Password&lt;/h2&gt;
+
+          &lt;form onSubmit={handleReset} className="space-y-4"&gt;
+            &lt;div className="space-y-2"&gt;
+              &lt;Label htmlFor="password"&gt;New Password&lt;/Label&gt;
+              &lt;Input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) =&gt; setPassword(e.target.value)}
+                placeholder="••••••••"
+                required
+                minLength={6}
+              /&gt;
+            &lt;/div&gt;
+
+            &lt;div className="space-y-2"&gt;
+              &lt;Label htmlFor="confirmPassword"&gt;Confirm Password&lt;/Label&gt;
+              &lt;Input
+                id="confirmPassword"
+                type="password"
+                value={confirmPassword}
+                onChange={(e) =&gt; setConfirmPassword(e.target.value)}
+                placeholder="••••••••"
+                required
+                minLength={6}
+              /&gt;
+            &lt;/div&gt;
+
+            &lt;Button type="submit" className="w-full" disabled={loading}&gt;
+              {loading ? &lt;Loader2 className="h-4 w-4 animate-spin" /&gt; : "Update Password"}
+            &lt;/Button&gt;
+          &lt;/form&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default ResetPassword;</code></pre>
+  </div>
+
+  <!-- src/components/Header.tsx -->
+  <div class="file-section" id="header">
+    <div class="file-header">
+      <span class="file-name">src/components/Header.tsx</span>
+      <span class="file-type">TypeScript React</span>
+    </div>
+    <pre><code>import { Activity, LogOut, Download, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
+import { usePWAInstall } from "@/hooks/usePWAInstall";
+
+export function Header() {
+  const { user, signOut } = useAuth();
+  const { isInstallable, isInstalled, install } = usePWAInstall();
+
+  return (
+    &lt;header className="header-gradient text-primary-foreground py-5 px-4"&gt;
+      &lt;div className="max-w-7xl mx-auto"&gt;
+        &lt;div className="flex items-center justify-between"&gt;
+          &lt;div className="flex items-center gap-3"&gt;
+            &lt;Activity className="h-7 w-7" /&gt;
+            &lt;div&gt;
+              &lt;h1 className="text-xl font-bold flex items-center gap-3"&gt;
+                Facility Encounter Form
+                &lt;span className="badge-pill bg-primary-foreground/20 text-primary-foreground text-xs"&gt;
+                  Auto-saved • Manual Entry → CSV
+                &lt;/span&gt;
+              &lt;/h1&gt;
+              &lt;p className="text-sm opacity-90 mt-1"&gt;
+                Enter facility in-charge details once. Records are saved automatically on this device so you can continue later.
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          
+          {user && (
+            &lt;div className="flex items-center gap-3"&gt;
+              {isInstalled ? (
+                &lt;span className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-green-500 text-green-500 text-sm font-medium bg-white/10"&gt;
+                  &lt;Check className="h-4 w-4" strokeWidth={3} /&gt;
+                  Installed
+                &lt;/span&gt;
+              ) : isInstallable ? (
+                &lt;button
+                  onClick={install}
+                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-blue-400 text-blue-400 text-sm font-medium bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+                &gt;
+                  &lt;Download className="h-4 w-4" strokeWidth={2.5} /&gt;
+                  Install App
+                &lt;/button&gt;
+              ) : null}
+              &lt;span className="text-sm opacity-90 hidden sm:inline"&gt;
+                {user.email}
+              &lt;/span&gt;
+              &lt;Button
+                variant="ghost"
+                size="sm"
+                onClick={signOut}
+                className="text-primary-foreground hover:bg-primary-foreground/20"
+              &gt;
+                &lt;LogOut className="h-4 w-4 mr-2" /&gt;
+                Sign out
+              &lt;/Button&gt;
+            &lt;/div&gt;
+          )}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+  );
+}</code></pre>
+  </div>
+
+  <!-- src/components/RecordsTable.tsx -->
+  <div class="file-section" id="records-table">
+    <div class="file-header">
+      <span class="file-name">src/components/RecordsTable.tsx</span>
+      <span class="file-type">TypeScript React</span>
+    </div>
+    <pre><code>import { useState, useMemo } from "react";
+import { Search, Download, FileSpreadsheet, Trash2, Edit2, Trash } from "lucide-react";
+import { EncounterRecord } from "@/types/encounter";
+
+interface Props {
+  records: EncounterRecord[];
+  onEdit: (record: EncounterRecord) =&gt; void;
+  onDelete: (id: string) =&gt; void;
+  onClearAll: () =&gt; void;
+  onExportCSV: (records?: EncounterRecord[]) =&gt; void;
+  onExportExcel: (records?: EncounterRecord[]) =&gt; void;
+}
+
+export function RecordsTable({ records, onEdit, onDelete, onClearAll, onExportCSV, onExportExcel }: Props) {
+  const [search, setSearch] = useState("");
+
+  const filteredRecords = useMemo(() =&gt; {
+    if (!search.trim()) return records;
+    const term = search.toLowerCase();
+    return records.filter(r =&gt; 
+      r.fullName.toLowerCase().includes(term) ||
+      r.facility.toLowerCase().includes(term) ||
+      r.lga.toLowerCase().includes(term) ||
+      r.service.toLowerCase().includes(term)
+    );
+  }, [records, search]);
+
+  const handleClearAll = () =&gt; {
+    if (confirm("Are you sure you want to clear all records? This cannot be undone.")) {
+      onClearAll();
+    }
+  };
+
+  const handleDelete = (id: string) =&gt; {
+    if (confirm("Delete this record?")) {
+      onDelete(id);
+    }
+  };
+
+  return (
+    &lt;div className="card-clinical animate-fade-in"&gt;
+      &lt;div className="flex flex-wrap items-center justify-between gap-3 mb-4"&gt;
+        &lt;div className="flex items-center gap-3"&gt;
+          &lt;h2 className="text-sm font-semibold text-foreground"&gt;Records&lt;/h2&gt;
+          &lt;span className="badge-pill bg-muted text-muted-foreground border-border"&gt;
+            {filteredRecords.length} records
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div className="flex flex-wrap items-center gap-2"&gt;
+          &lt;div className="relative"&gt;
+            &lt;Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" /&gt;
+            &lt;input
+              type="search"
+              value={search}
+              onChange={(e) =&gt; setSearch(e.target.value)}
+              placeholder="Search name, facility, LGA…"
+              className="input-clinical pl-9 min-w-[240px]"
+            /&gt;
+          &lt;/div&gt;
+          &lt;button
+            onClick={() =&gt; onExportCSV(filteredRecords)}
+            disabled={records.length === 0}
+            className="btn-primary flex items-center gap-2 disabled:opacity-50"
+          &gt;
+            &lt;Download className="h-4 w-4" /&gt;
+            CSV
+          &lt;/button&gt;
+          &lt;button
+            onClick={() =&gt; onExportExcel(filteredRecords)}
+            disabled={records.length === 0}
+            className="btn-primary flex items-center gap-2 disabled:opacity-50"
+          &gt;
+            &lt;FileSpreadsheet className="h-4 w-4" /&gt;
+            Excel
+          &lt;/button&gt;
+          &lt;button
+            onClick={handleClearAll}
+            disabled={records.length === 0}
+            className="btn-warning flex items-center gap-2 disabled:opacity-50"
+          &gt;
+            &lt;Trash2 className="h-4 w-4" /&gt;
+            Clear Records
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div className="overflow-auto max-h-[600px] border border-border rounded-xl"&gt;
+        &lt;table className="table-clinical"&gt;
+          &lt;thead className="sticky top-0 z-10"&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Date&lt;/th&gt;
+              &lt;th&gt;Service&lt;/th&gt;
+              &lt;th&gt;LGA&lt;/th&gt;
+              &lt;th&gt;Facility&lt;/th&gt;
+              &lt;th&gt;Full Name&lt;/th&gt;
+              &lt;th&gt;Phone&lt;/th&gt;
+              &lt;th&gt;Age&lt;/th&gt;
+              &lt;th&gt;Sex&lt;/th&gt;
+              &lt;th&gt;Outcome&lt;/th&gt;
+              &lt;th className="text-right"&gt;Actions&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            {filteredRecords.length === 0 ? (
+              &lt;tr&gt;
+                &lt;td colSpan={10} className="text-center py-8 text-muted-foreground"&gt;
+                  {records.length === 0 ? "No records yet. Add your first encounter above." : "No matching records found."}
+                &lt;/td&gt;
+              &lt;/tr&gt;
+            ) : (
+              filteredRecords.map(record =&gt; (
+                &lt;tr key={record.id} className="hover:bg-muted/50 transition-colors"&gt;
+                  &lt;td className="font-mono text-xs"&gt;{record.date}&lt;/td&gt;
+                  &lt;td&gt;
+                    {record.service}
+                    {record.serviceOther && &lt;span className="text-muted-foreground"&gt; ({record.serviceOther})&lt;/span&gt;}
+                  &lt;/td&gt;
+                  &lt;td&gt;{record.lga}&lt;/td&gt;
+                  &lt;td className="max-w-[200px] truncate" title={record.facility}&gt;{record.facility}&lt;/td&gt;
+                  &lt;td className="font-medium"&gt;{record.fullName}&lt;/td&gt;
+                  &lt;td className="font-mono text-xs"&gt;{record.phone}&lt;/td&gt;
+                  &lt;td&gt;{record.age}&lt;/td&gt;
+                  &lt;td&gt;{record.sex}&lt;/td&gt;
+                  &lt;td&gt;
+                    &lt;span className={`badge-pill text-xs ${
+                      record.outcome === "Discharged" ? "bg-success/10 text-success border-success/25" :
+                      record.outcome === "Referred" ? "bg-warning/10 text-warning border-warning/25" :
+                      "bg-destructive/10 text-destructive border-destructive/25"
+                    }`}&gt;
+                      {record.outcome}
+                    &lt;/span&gt;
+                  &lt;/td&gt;
+                  &lt;td className="text-right whitespace-nowrap"&gt;
+                    &lt;button
+                      onClick={() =&gt; onEdit(record)}
+                      className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
+                      title="Edit"
+                    &gt;
+                      &lt;Edit2 className="h-4 w-4" /&gt;
+                    &lt;/button&gt;
+                    &lt;button
+                      onClick={() =&gt; handleDelete(record.id)}
+                      className="p-1.5 rounded-lg hover:bg-destructive/10 transition-colors text-muted-foreground hover:text-destructive ml-1"
+                      title="Delete"
+                    &gt;
+                      &lt;Trash className="h-4 w-4" /&gt;
+                    &lt;/button&gt;
+                  &lt;/td&gt;
+                &lt;/tr&gt;
+              ))
+            )}
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+
+      &lt;p className="text-xs text-muted-foreground mt-3"&gt;
+        &lt;code className="bg-muted px-1 py-0.5 rounded"&gt;Auto-save:&lt;/code&gt; every add/edit/delete is saved automatically.
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+  </div>
+
+  <!-- src/hooks/useAuth.ts -->
+  <div class="file-section" id="use-auth">
+    <div class="file-header">
+      <span class="file-name">src/hooks/useAuth.ts</span>
+      <span class="file-type">TypeScript</span>
+    </div>
+    <pre><code>import { useState, useEffect } from "react";
+import { User, Session } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
+
+export function useAuth() {
+  const [user, setUser] = useState&lt;User | null&gt;(null);
+  const [session, setSession] = useState&lt;Session | null&gt;(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() =&gt; {
+    // Set up auth state listener FIRST
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) =&gt; {
+        setSession(session);
+        setUser(session?.user ?? null);
+        setLoading(false);
+      }
+    );
+
+    // THEN check for existing session
+    supabase.auth.getSession().then(({ data: { session } }) =&gt; {
+      setSession(session);
+      setUser(session?.user ?? null);
+      setLoading(false);
+    });
+
+    return () =&gt; subscription.unsubscribe();
+  }, []);
+
+  const signOut = async () =&gt; {
+    await supabase.auth.signOut();
+  };
+
+  return {
+    user,
+    session,
+    loading,
+    signOut,
+    isAuthenticated: !!session,
+  };
+}</code></pre>
+  </div>
+
+  <!-- src/hooks/usePWAInstall.ts -->
+  <div class="file-section" id="use-pwa">
+    <div class="file-header">
+      <span class="file-name">src/hooks/usePWAInstall.ts</span>
+      <span class="file-type">TypeScript</span>
+    </div>
+    <pre><code>import { useState, useEffect } from "react";
+
+interface BeforeInstallPromptEvent extends Event {
+  readonly platforms: string[];
+  readonly userChoice: Promise&lt;{
+    outcome: "accepted" | "dismissed";
+    platform: string;
+  }&gt;;
+  prompt(): Promise&lt;void&gt;;
+}
+
+export function usePWAInstall() {
+  const [deferredPrompt, setDeferredPrompt] = useState&lt;BeforeInstallPromptEvent | null&gt;(null);
+  const [isInstallable, setIsInstallable] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(false);
+
+  useEffect(() =&gt; {
+    // Check if already installed
+    if (window.matchMedia("(display-mode: standalone)").matches) {
+      setIsInstalled(true);
+      return;
+    }
+
+    const handleBeforeInstall = (e: Event) =&gt; {
+      e.preventDefault();
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
+      setIsInstallable(true);
+    };
+
+    const handleAppInstalled = () =&gt; {
+      setIsInstalled(true);
+      setIsInstallable(false);
+      setDeferredPrompt(null);
+    };
+
+    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
+    window.addEventListener("appinstalled", handleAppInstalled);
+
+    return () =&gt; {
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, []);
+
+  const install = async () =&gt; {
+    if (!deferredPrompt) return;
+
+    await deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    
+    if (outcome === "accepted") {
+      setIsInstalled(true);
+    }
+    
+    setDeferredPrompt(null);
+    setIsInstallable(false);
+  };
+
+  return { isInstallable, isInstalled, install };
+}</code></pre>
+  </div>
+
+  <!-- src/integrations/supabase/client.ts -->
+  <div class="file-section" id="supabase-client">
+    <div class="file-header">
+      <span class="file-name">src/integrations/supabase/client.ts</span>
+      <span class="file-type">TypeScript</span>
+    </div>
+    <pre><code>import { createClient } from "@supabase/supabase-js";
+import type { Database } from "./types";
+
+const SUPABASE_URL = "https://mafdyqdosootemgrgrmv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hZmR5cWRvc29vdGVtZ3Jncm12Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDg1OTcyMTgsImV4cCI6MjA2NDE3MzIxOH0.eCTBRvRKHK88oGR_5QzPKm2RMiZOAqKzS4uEgM1w3DE";
+
+export const supabase = createClient&lt;Database&gt;(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);</code></pre>
+  </div>
+
+  <!-- More files to be added - EncounterForm, MonthlySummary, FacilityInChargeCard, useEncounterStore, facilities data -->
+  
+  <div class="file-section">
+    <div class="file-header">
+      <span class="file-name">📝 Additional Files</span>
+      <span class="file-type">INFO</span>
+    </div>
+    <pre><code>The following files are also part of this project but are larger components:
+
+• src/components/EncounterForm.tsx - Main data entry form (520+ lines)
+• src/components/MonthlySummary.tsx - Statistics display component
+• src/components/FacilityInChargeCard.tsx - Facility info card
+• src/hooks/useEncounterStore.ts - State management & data persistence
+• src/data/facilities.ts - LGA and facility dropdown data
+
+To view these files, open the project in Lovable or access the source at:
+https://encounterform.lovable.app</code></pre>
+  </div>
+
+  <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #30363d; text-align: center; color: #8b949e;">
+    <p>Generated from Facility Encounter Tracker • React + Vite + TypeScript + Supabase</p>
+    <p>Built with <a href="https://lovable.dev" style="color: #58a6ff;">Lovable</a></p>
+  </footer>
+</body>
+</html>
